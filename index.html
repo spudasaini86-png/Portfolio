@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Stack Developer ePortfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --text-light: #ecf0f1;
+            --bg-dark: #34495e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .hero-bg {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(44, 62, 80, 0.95) !important;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--text-light) !important;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: var(--text-light) !important;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            z-index: 10;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: slideInDown 1s ease-out;
+        }
+
+        .hero .lead {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        .hero .btn {
+            animation: slideInUp 1s ease-out 0.6s both;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            margin: 0 0.5rem;
+        }
+
+        @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+            min-height: 100vh;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .section.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .section#home {
+            padding: 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .demo-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .demo-card .card-header {
+            background: var(--secondary-color);
+            color: white;
+            font-weight: bold;
+            padding: 1.5rem;
+        }
+
+        .demo-card .card-body {
+            padding: 2rem;
+        }
+
+        /* Code blocks */
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .code-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: #1a202c;
+            border-radius: 10px 10px 0 0;
+        }
+
+        /* Interactive demos */
+        .demo-container {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 1rem 0;
+            background: #f8f9fa;
+        }
+
+        /* Skills progress bars */
+        .skill-bar {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-name {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress {
+            height: 10px;
+            border-radius: 5px;
+            background: #e2e8f0;
+        }
+
+        .progress-bar {
+            border-radius: 5px;
+            transition: width 2s ease-in-out;
+        }
+
+        /* Custom Range Slider */
+        .form-range::-webkit-slider-thumb {
+            background: var(--secondary-color);
+            border: 2px solid white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            width: 20px;
+            height: 20px;
+        }
+
+        .form-range::-moz-range-thumb {
+            background: var(--secondary-color);
+            border: 2px solid white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .form-range::-webkit-slider-track {
+            background: linear-gradient(to right, #dc3545 0%, #ffc107 30%, #20c997 60%, #0d6efd 100%);
+            height: 8px;
+            border-radius: 4px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: var(--text-light);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero .lead { font-size: 1.2rem; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-code"></i> ePortfolio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home" onclick="showSection('home')">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#fullstack" onclick="showSection('fullstack')">Full Stack</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#html" onclick="showSection('html')">HTML</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#css" onclick="showSection('css')">CSS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#bootstrap" onclick="showSection('bootstrap')">Bootstrap</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#javascript" onclick="showSection('javascript')">JavaScript</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero hero-bg section active">
+        <div class="particles" id="particles"></div>
+        <div class="hero-content">
+            <h1>Full Stack Developer</h1>
+            <p class="lead">Showcasing Modern Web Development Skills</p>
+            <p class="mb-4">Welcome to my ePortfolio - a comprehensive demonstration of full stack development technologies including HTML, CSS, Bootstrap, and JavaScript.</p>
+            <a href="#fullstack" class="btn btn-light btn-lg" onclick="showSection('fullstack')">
+                <i class="fas fa-rocket"></i> Explore Portfolio
+            </a>
+            <a href="#bootstrap" class="btn btn-outline-light btn-lg" onclick="showSection('bootstrap')">
+                <i class="fab fa-bootstrap"></i> Bootstrap Demo
+            </a>
+        </div>
+    </section>
+
+    <!-- Full Stack Development Section -->
+    <section id="fullstack" class="section">
+        <div class="container">
+            <h2 class="section-title">What is Full Stack Development?</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="demo-card">
+                        <div class="card-header">
+                            <i class="fas fa-layers"></i> Full Stack Development Overview
+                        </div>
+                        <div class="card-body">
+                            <p class="lead">Full stack development refers to the development of both front-end and back-end portions of web applications.</p>
+                            
+                            <h5><i class="fas fa-desktop text-primary"></i> Frontend Development</h5>
+                            <p>The client-side of applications that users interact with directly. Technologies include:</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item"><strong>HTML:</strong> Structure and content</li>
+                                <li class="list-group-item"><strong>CSS:</strong> Styling and layout</li>
+                                <li class="list-group-item"><strong>JavaScript:</strong> Interactivity and dynamic behavior</li>
+                                <li class="list-group-item"><strong>Frameworks:</strong> React, Angular, Vue.js</li>
+                            </ul>
+
+                            <h5><i class="fas fa-server text-success"></i> Backend Development</h5>
+                            <p>The server-side logic that powers applications behind the scenes:</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item"><strong>Server Languages:</strong> Node.js, Python, Java, PHP</li>
+                                <li class="list-group-item"><strong>Databases:</strong> MySQL, MongoDB, PostgreSQL</li>
+                                <li class="list-group-item"><strong>APIs:</strong> REST, GraphQL</li>
+                                <li class="list-group-item"><strong>Cloud Services:</strong> AWS, Azure, Google Cloud</li>
+                            </ul>
+
+                            <h5><i class="fas fa-tools text-warning"></i> Development Tools & Practices</h5>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><strong>Version Control:</strong> Git, GitHub</li>
+                                <li class="list-group-item"><strong>Package Managers:</strong> npm, yarn</li>
+                                <li class="list-group-item"><strong>Build Tools:</strong> Webpack, Vite</li>
+                                <li class="list-group-item"><strong>Testing:</strong> Jest, Cypress</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HTML Section -->
+    <section id="html" class="section">
+        <div class="container">
+            <h2 class="section-title">HTML - HyperText Markup Language</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-header">
+                            <i class="fab fa-html5"></i> HTML Fundamentals
+                        </div>
+                        <div class="card-body">
+                            <p>HTML is the backbone of web development, providing structure and meaning to web content.</p>
+                            <h6>Key Concepts Demonstrated:</h6>
+                            <ul>
+                                <li>Semantic HTML elements</li>
+                                <li>Forms and input validation</li>
+                                <li>Accessibility features</li>
+                                <li>Modern HTML5 elements</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-header">
+                            <i class="fas fa-code"></i> HTML Example
+                        </div>
+                        <div class="card-body">
+                            <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Semantic HTML Example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;nav&gt;Navigation&lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;h1&gt;Article Title&lt;/h1&gt;
+            &lt;p&gt;Content goes here...&lt;/p&gt;
+        &lt;/article&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;Footer content&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="demo-card">
+                        <div class="card-header">
+                            <i class="fas fa-play"></i> Interactive HTML Demo - Contact Form
+                        </div>
+                        <div class="card-body">
+                            <div class="demo-container">
+                                <form id="htmlDemo" class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="firstName" class="form-label">First Name *</label>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="lastName" class="form-label">Last Name *</label>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="email" class="form-label">Email *</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="message" class="form-label">Message</label>
+                                        <textarea class="form-control" id="message" rows="3"></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-paper-plane"></i> Submit Form
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                            <p class="mt-3"><strong>Demonstrates:</strong> Semantic form elements, input validation, accessibility attributes, and proper HTML structure.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CSS Section -->
+    <section id="css" class="section">
+        <div class="container">
+            <h2 class="section-title">CSS - Cascading Style Sheets</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-header">
+                            <i class="fab fa-css3-alt"></i> CSS Techniques
+                        </div>
+                        <div class="card-body">
+                            <h6>Advanced CSS Features Demonstrated:</h6>
+                            <div class="skill-bar">
+                                <div class="skill-name">Flexbox & Grid</div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-primary" data-width="95" style="width: 0%"></div>
+                                </div>
+                                <small class="text-muted">Modern layout systems for responsive design</small>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-name">Animations & Transitions</div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-success" data-width="90" style="width: 0%"></div>
+                                </div>
+                                <small class="text-muted">Smooth effects and interactive elements</small>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-name">Responsive Design</div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-info" data-width="93" style="width: 0%"></div>
+                                </div>
+                                <small class="text-muted">Mobile-first approach and media queries</small>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-name">CSS Variables & Custom Properties</div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-warning" data-width="88" style="width: 0%"></div>
+                                </div>
+                                <small class="text-muted">Dynamic styling with CSS custom properties</small>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <button class="btn btn-outline-primary" onclick="animateProgressBars()">
+                                    <i class="fas fa-play"></i> Animate Skills
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-header">
+                            <i class="fas fa-palette"></i> CSS Animation Demo
+                        </div>
+                        <div class="card-body">
+                            <div class="demo-container text-center">
+                                <div id="cssAnimationDemo" style="display: inline-block; padding: 20px; background: linear-gradient(45deg, #ff6b6b, #4ecdc4); color: white; border-radius: 10px; cursor: pointer; transition: all 0.3s ease; transform: scale(1);">
+                                    Click me for animation!
+                                </div>
+                            </div>
+                            <div class="code-block mt-3">
+.animated-element {
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.animated-element:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="demo-card">
+                        <div class="card-header">
+                            <i class="fas fa-mobile-alt"></i> Responsive Design Demo
+                        </div>
+                        <div class="card-body">
+                            <p><strong>This portfolio demonstrates responsive design principles:</strong></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="p-3 border rounded bg-light mb-2">
+                                        <i class="fas fa-mobile fa-2x text-primary"></i>
+                                        <h6>Mobile First</h6>
+                                        <p class="small">Optimized for mobile devices</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-3 border rounded bg-light mb-2">
+                                        <i class="fas fa-tablet fa-2x text-success"></i>
+                                        <h6>Tablet Friendly</h6>
+                                        <p class="small">Adapts to tablet screens</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-3 border rounded bg-light mb-2">
+                                        <i class="fas fa-desktop fa-2x text-info"></i>
+                                        <h6>Desktop Ready</h6>
+                                        <p class="small">Full desktop experience</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap Section -->
+    <section id="bootstrap" class="section">
+        <div class="container">
+            <h2 class="section-title">Bootstrap Framework</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="demo-card">
+                        <div class="card-header">
+                            <i class="fab fa-bootstrap"></i> Bootstrap 5 Features
+                        </div>
+                        <div class="card-body">
+                            <p class="lead">This entire portfolio is built using Bootstrap 5, demonstrating various components and utilities.</p>
+                            
+                            <h6>Bootstrap Components Used:</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">
+                                            <i class="fas fa-check text-success"></i> Navigation Bar
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="fas fa-check text-success"></i> Card Components
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="fas fa-check text-success"></i> Grid System
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="fas fa-check text-success"></i> Buttons & Forms
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">
+                                            <i class="fas fa-check text-success"></i> Progress Bars
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="fas fa-check text-success"></i> Alerts & Badges
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="fas fa-check text-success"></i> Responsive Utilities
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="fas fa-check text-success"></i> Typography Classes
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="demo-card">
+                        <div class="card-header">
+                            <i class="fas fa-th"></i> Bootstrap Grid System Demo
+                        </div>
+                        <div class="card-body">
+                            <div class="demo-container">
+                                <div class="row text-center">
+                                    <div class="col-12 col-md-4">
+                                        <div class="p-3 bg-primary text-white rounded mb-2">
+                                            <i class="fas fa-code fa-2x"></i>
+                                            <h6 class="mt-2">Frontend</h6>
+                                            <span class="badge bg-light text-dark">col-12 col-md-4</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <div class="p-3 bg-success text-white rounded mb-2">
+                                            <i class="fas fa-server fa-2x"></i>
+                                            <h6 class="mt-2">Backend</h6>
+                                            <span class="badge bg-light text-dark">col-12 col-md-4</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <div class="p-3 bg-info text-white rounded mb-2">
+                                            <i class="fas fa-database fa-2x"></i>
+                                            <h6 class="mt-2">Database</h6>
+                                            <span class="badge bg-light text-dark">col-12 col-md-4</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-12">
+                                        <div class="alert alert-info" role="alert">
+                                            <i class="fas fa-info-circle"></i>
+                                            <strong>Responsive Grid:</strong> These columns stack on mobile and display in a row on tablets and desktops.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Section -->
+    <section id="javascript" class="section">
+        <div class="container">
+            <h2 class="section-title">JavaScript - Dynamic Interactivity</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-header">
+                            <i class="fab fa-js"></i> JavaScript Features
+                        </div>
+                        <div class="card-body">
+                            <p>JavaScript brings interactivity and dynamic behavior to web applications.</p>
+                            <h6>Key JavaScript Concepts:</h6>
+                            <ul>
+                                <li>DOM Manipulation</li>
+                                <li>Event Handling</li>
+                                <li>AJAX/Fetch API</li>
+                                <li>ES6+ Features</li>
+                                <li>Local Storage</li>
+                                <li>Async/Await</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-header">
+                            <i class="fas fa-calculator"></i> Interactive Calculator
+                        </div>
+                        <div class="card-body">
+                            <div class="demo-container">
+                                <div class="calculator" style="max-width: 300px; margin: 0 auto;">
+                                    <input type="text" id="calcDisplay" class="form-control mb-2" readonly value="0">
+                                    <div class="row g-2">
+                                        <div class="col-3"><button class="btn btn-secondary w-100" onclick="clearCalc()">C</button></div>
+                                        <div class="col-3"><button class="btn btn-secondary w-100" onclick="appendToCalc('/')">/</button></div>
+                                        <div class="col-3"><button class="btn btn-secondary w-100" onclick="appendToCalc('*')">*</button></div>
+                                        <div class="col-3"><button class="btn btn-secondary w-100" onclick="deleteLast()">←</button></div>
+                                        
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('7')">7</button></div>
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('8')">8</button></div>
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('9')">9</button></div>
+                                        <div class="col-3"><button class="btn btn-secondary w-100" onclick="appendToCalc('-')">-</button></div>
+                                        
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('4')">4</button></div>
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('5')">5</button></div>
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('6')">6</button></div>
+                                        <div class="col-3"><button class="btn btn-secondary w-100" onclick="appendToCalc('+')">+</button></div>
+                                        
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('1')">1</button></div>
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('2')">2</button></div>
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('3')">3</button></div>
+                                        <div class="col-3 row-span-2"><button class="btn btn-success w-100 h-100" onclick="calculate()" style="height: 76px;">=</button></div>
+                                        
+                                        <div class="col-6"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('0')">0</button></div>
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('.')">.</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="mt-3"><strong>Demonstrates:</strong> Event handling, DOM manipulation, and mathematical operations in JavaScript.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="demo-card">
+                        <div class="card-header">
+                            <i class="fas fa-chart-line"></i> Dynamic Data Visualization
+                        </div>
+                        <div class="card-body">
+                            <div class="demo-container">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6>Skills Proficiency</h6>
+                                        <canvas id="skillsChart" width="400" height="400"></canvas>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Add Your Rating</h6>
+                                        <div class="mb-3">
+                                            <label class="form-label">Technology:</label>
+                                            <select id="techSelect" class="form-control">
+                                                <option value="HTML">HTML</option>
+                                                <option value="CSS">CSS</option>
+                                                <option value="JavaScript">JavaScript</option>
+                                                <option value="Bootstrap">Bootstrap</option>
+                                                <option value="React">React</option>
+                                                <option value="Node.js">Node.js</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Rating (1-10):</label>
+                                            <input type="range" id="ratingSlider" class="form-range" min="1" max="10" value="5" step="1">
+                                            <div class="d-flex justify-content-between text-small mt-1">
+                                                <span class="text-muted">1</span>
+                                                <span class="text-muted">5</span>
+                                                <span class="text-muted">10</span>
+                                            </div>
+                                            <div class="text-center mt-3">
+                                                <div id="ratingValue" class="badge bg-primary fs-5">5</div>
+                                                <div class="mt-2">
+                                                    <small id="ratingDescription" class="text-muted">Good</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-primary w-100" onclick="updateChart()">
+                                            <i class="fas fa-chart-bar"></i> Update Chart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="demo-card">
+                        <div class="card-header">
+                            <i class="fas fa-code"></i> JavaScript Code Examples
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Modern ES6+ Features:</h6>
+                                    <div class="code-block">
+// Arrow Functions & Destructuring
+const skills = ['HTML', 'CSS', 'JavaScript', 'Bootstrap'];
+const [first, ...rest] = skills;
+
+// Template Literals
+const greeting = `Welcome to my portfolio!
+I know ${skills.length} technologies.`;
+
+// Async/Await
+async function fetchData() {
+    try {
+        const response = await fetch('/api/data');
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error('Error:', error);
+    }
+}
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>DOM Manipulation Example:</h6>
+                                    <div class="code-block">
+// Event Listeners
+document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('.nav-link');
+    
+    buttons.forEach(button => {
+        button.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = e.target.getAttribute('href');
+            showSection(target.substring(1));
+        });
+    });
+});
+
+// Dynamic Content
+function showSection(sectionId) {
+    document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+    });
+    document.getElementById(sectionId).classList.add('active');
+}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-graduation-cap"></i> ePortfolio</h5>
+                    <p>Demonstrating full stack development skills through interactive examples and modern web technologies.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h6>Technologies Used:</h6>
+                    <div class="d-flex justify-content-md-end justify-content-center gap-3 mt-2">
+                        <i class="fab fa-html5 fa-2x text-danger" title="HTML5"></i>
+                        <i class="fab fa-css3-alt fa-2x text-primary" title="CSS3"></i>
+                        <i class="fab fa-js fa-2x text-warning" title="JavaScript"></i>
+                        <i class="fab fa-bootstrap fa-2x" style="color: #7952b3;" title="Bootstrap"></i>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2024 Full Stack Developer ePortfolio. Built with HTML, CSS, Bootstrap & JavaScript.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navigation and Section Management
+        function showSection(sectionId) {
+            console.log('Switching to section:', sectionId);
+            
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+                section.style.display = 'none';
+            });
+            
+            // Show target section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                targetSection.style.display = 'block';
+                
+                // Scroll to top of section
+                if (sectionId !== 'home') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+                
+                // Update navigation
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                const activeNavLink = document.querySelector(`[href="#${sectionId}"]`);
+                if (activeNavLink) {
+                    activeNavLink.classList.add('active');
+                }
+                
+                // Special handling for sections that need initialization
+                if (sectionId === 'css') {
+                    setTimeout(animateProgressBars, 500);
+                }
+                if (sectionId === 'javascript') {
+                    setTimeout(drawChart, 100);
+                }
+            } else {
+                console.error('Section not found:', sectionId);
+            }
+        }
+
+        // Animated Particles Background
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            if (!particlesContainer) return;
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Calculator Functions
+        let calcDisplay = '';
+        let calcResult = 0;
+        let lastInput = '';
+
+        function appendToCalc(value) {
+            const display = document.getElementById('calcDisplay');
+            if (calcDisplay === '0' || calcDisplay === 'Error') {
+                calcDisplay = '';
+            }
+            calcDisplay += value;
+            display.value = calcDisplay;
+            lastInput = value;
+        }
+
+        function clearCalc() {
+            calcDisplay = '0';
+            calcResult = 0;
+            document.getElementById('calcDisplay').value = calcDisplay;
+        }
+
+        function deleteLast() {
+            if (calcDisplay.length > 1) {
+                calcDisplay = calcDisplay.slice(0, -1);
+            } else {
+                calcDisplay = '0';
+            }
+            document.getElementById('calcDisplay').value = calcDisplay;
+        }
+
+        function calculate() {
+            try {
+                if (!/^[0-9+\-*/.() ]+$/.test(calcDisplay)) {
+                    throw new Error('Invalid input');
+                }
+                calcResult = eval(calcDisplay);
+                calcDisplay = calcResult.toString();
+                document.getElementById('calcDisplay').value = calcDisplay;
+            } catch (error) {
+                calcDisplay = 'Error';
+                document.getElementById('calcDisplay').value = calcDisplay;
+            }
+        }
+
+        // Skills Chart Data
+        let skillsData = {
+            'HTML': 9,
+            'CSS': 8,
+            'JavaScript': 8,
+            'Bootstrap': 9,
+            'React': 7,
+            'Node.js': 6
+        };
+
+        // Simple Chart Drawing Function
+        function drawChart() {
+            const canvas = document.getElementById('skillsChart');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = 120;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const skills = Object.keys(skillsData);
+            const values = Object.values(skillsData);
+            const colors = ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40'];
+            
+            let total = values.reduce((a, b) => a + b, 0);
+            let currentAngle = -Math.PI / 2;
+            
+            skills.forEach((skill, index) => {
+                const sliceAngle = (values[index] / total) * 2 * Math.PI;
+                
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, currentAngle, currentAngle + sliceAngle);
+                ctx.closePath();
+                ctx.fillStyle = colors[index % colors.length];
+                ctx.fill();
+                ctx.stroke();
+                
+                const labelAngle = currentAngle + sliceAngle / 2;
+                const labelX = centerX + Math.cos(labelAngle) * (radius + 30);
+                const labelY = centerY + Math.sin(labelAngle) * (radius + 30);
+                
+                ctx.fillStyle = '#333';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(`${skill} (${values[index]})`, labelX, labelY);
+                
+                currentAngle += sliceAngle;
+            });
+        }
+
+        // Update Chart Function
+        function updateChart() {
+            const tech = document.getElementById('techSelect').value;
+            const rating = parseInt(document.getElementById('ratingSlider').value);
+            
+            skillsData[tech] = rating;
+            drawChart();
+            
+            const successAlert = document.createElement('div');
+            successAlert.className = 'alert alert-success mt-3';
+            successAlert.innerHTML = `<i class="fas fa-check"></i> Updated ${tech} rating to ${rating}!`;
+            
+            const container = document.querySelector('#skillsChart').parentElement.parentElement;
+            container.appendChild(successAlert);
+            
+            setTimeout(() => {
+                if (successAlert.parentElement) {
+                    successAlert.remove();
+                }
+            }, 3000);
+        }
+
+        // Rating Slider Update
+        function updateRatingDisplay() {
+            const slider = document.getElementById('ratingSlider');
+            const display = document.getElementById('ratingValue');
+            const description = document.getElementById('ratingDescription');
+            
+            if (slider && display) {
+                const ratingTexts = {
+                    1: 'Beginner', 2: 'Novice', 3: 'Learning', 4: 'Basic', 5: 'Good',
+                    6: 'Solid', 7: 'Strong', 8: 'Very Good', 9: 'Expert', 10: 'Master'
+                };
+                
+                function updateDisplay() {
+                    const rating = parseInt(slider.value);
+                    display.textContent = rating;
+                    
+                    if (rating <= 3) {
+                        display.className = 'badge bg-danger fs-5';
+                    } else if (rating <= 5) {
+                        display.className = 'badge bg-warning fs-5';
+                    } else if (rating <= 7) {
+                        display.className = 'badge bg-info fs-5';
+                    } else if (rating <= 8) {
+                        display.className = 'badge bg-success fs-5';
+                    } else {
+                        display.className = 'badge bg-primary fs-5';
+                    }
+                    
+                    if (description) {
+                        description.textContent = ratingTexts[rating] || 'Good';
+                    }
+                }
+                
+                updateDisplay();
+                slider.addEventListener('input', updateDisplay);
+                slider.addEventListener('change', updateDisplay);
+            }
+        }
+
+        // CSS Animation Demo
+        function setupCSSDemo() {
+            const demoElement = document.getElementById('cssAnimationDemo');
+            if (demoElement) {
+                demoElement.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.2) rotate(10deg)';
+                    this.style.boxShadow = '0 15px 30px rgba(0,0,0,0.3)';
+                    
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                        this.style.boxShadow = 'none';
+                    }, 300);
+                });
+                
+                demoElement.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                    this.style.boxShadow = '0 8px 15px rgba(0,0,0,0.2)';
+                });
+                
+                demoElement.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                    this.style.boxShadow = 'none';
+                });
+            }
+        }
+
+        // Form Validation Demo
+        function setupFormDemo() {
+            const form = document.getElementById('htmlDemo');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const firstName = document.getElementById('firstName').value;
+                    const lastName = document.getElementById('lastName').value;
+                    const email = document.getElementById('email').value;
+                    const message = document.getElementById('message').value;
+                    
+                    if (firstName && lastName && email) {
+                        const successDiv = document.createElement('div');
+                        successDiv.className = 'alert alert-success mt-3';
+                        successDiv.innerHTML = `
+                            <i class="fas fa-check-circle"></i>
+                            <strong>Form Submitted Successfully!</strong><br>
+                            Name: ${firstName} ${lastName}<br>
+                            Email: ${email}<br>
+                            ${message ? `Message: ${message}` : ''}
+                        `;
+                        
+                        form.appendChild(successDiv);
+                        form.reset();
+                        
+                        setTimeout(() => {
+                            if (successDiv.parentElement) {
+                                successDiv.remove();
+                            }
+                        }, 5000);
+                    }
+                });
+            }
+        }
+
+        // Smooth scrolling for navigation
+        function setupSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href.startsWith('#') && href !== '#') {
+                        e.preventDefault();
+                        const sectionId = href.substring(1);
+                        showSection(sectionId);
+                    }
+                });
+            });
+        }
+
+        // Progress bar animations
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-bar[data-width]');
+            progressBars.forEach((bar, index) => {
+                const targetWidth = bar.getAttribute('data-width') + '%';
+                
+                // Reset to 0
+                bar.style.width = '0%';
+                bar.style.transition = 'none';
+                
+                // Animate to target width with delay
+                setTimeout(() => {
+                    bar.style.transition = 'width 1.5s ease-in-out';
+                    bar.style.width = targetWidth;
+                }, index * 200); // Stagger animation
+            });
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            drawChart();
+            updateRatingDisplay();
+            setupCSSDemo();
+            setupFormDemo();
+            setupSmoothScrolling();
+            
+            const cssNavLink = document.querySelector('a[href="#css"]');
+            if (cssNavLink) {
+                cssNavLink.addEventListener('click', function() {
+                    setTimeout(animateProgressBars, 300);
+                });
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(44, 62, 80, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(44, 62, 80, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
